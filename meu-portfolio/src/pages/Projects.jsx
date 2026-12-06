@@ -9,10 +9,11 @@ export default function Projects() {
         <span className="gradient-text">Projetos</span>
       </h1>
       <p className="lead">Uma seleção dos meus trabalhos e estudos de caso.</p>
-      <div className="grid">
+
+      <div className="project-grid">
         {projects.map((p, i) => (
-          <Reveal key={p.slug} delay={i * 100}>
-            <ProjectCard project={p} />
+          <Reveal key={p.slug} delay={(i % 3) * 120}>
+            <ProjectCard project={p} index={i + 1} />
           </Reveal>
         ))}
       </div>
