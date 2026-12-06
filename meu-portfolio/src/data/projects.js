@@ -1,7 +1,8 @@
 export const projects = [
   {
     slug: "projeto-um",
-    title: "Nome do Projeto 1",
+    title: "Cartão Diamante",
+    cover: "/images/projeto-cartao-diamante.jpg",
     category: "App Design",
     year: "2025",
     role: "UX Designer",
@@ -13,6 +14,7 @@ export const projects = [
   },
   {
     slug: "projeto-dois",
+    cover: "/images/projeto-cartao-diamante.jpg",
     title: "Nome do Projeto 2",
     category: "Website",
     year: "2025",
@@ -25,6 +27,7 @@ export const projects = [
   },
   {
     slug: "projeto-tres",
+    cover: "/images/projeto-cartao-diamante.jpg",
     title: "Nome do Projeto 3",
     category: "Case Study",
     year: "2024",

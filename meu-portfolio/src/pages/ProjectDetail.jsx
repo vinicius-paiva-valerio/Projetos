@@ -43,8 +43,9 @@ export default function ProjectDetail() {
         </div>
       </div>
 
-      <div className="cover" />
-
+      <div className="cover">
+        {p.cover && <img src={p.cover} alt={p.title} />}
+      </div>
       <h2>O problema</h2>
       <p>{p.problem}</p>
       <h2>O processo</h2>

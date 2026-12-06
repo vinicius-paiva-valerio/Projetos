@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 import Faq from "../components/Faq";
+import Reveal from "../components/Reveal";
+import ProjectCard from "../components/ProjectCard";
 
 const servicos = [
   "Pesquisa com usuários",
@@ -15,7 +17,9 @@ export default function Home() {
     <>
       <section className="container hero">
         <span className="badge">● Disponível para projetos</span>
-        <h1>UX Designer</h1>
+        <h1>
+          UX <span className="gradient-text">Designer</span>
+        </h1>
         <p className="lead">
           Olá, sou designer focado em criar experiências digitais claras,
           úteis e agradáveis de usar.
@@ -32,14 +36,10 @@ export default function Home() {
 
       <section className="container section">
         <div className="grid">
-          {projects.slice(0, 3).map((p) => (
-            <Link to={`/projects/${p.slug}`} key={p.slug} className="card">
-              <div className="card-img" />
-              <h3>{p.title}</h3>
-              <p className="muted">
-                {p.category} · {p.year}
-              </p>
-            </Link>
+          {projects.slice(0, 3).map((p, i) => (
+            <Reveal key={p.slug} delay={i * 120}>
+              <ProjectCard project={p} />
+            </Reveal>
           ))}
         </div>
         <p className="center">
@@ -50,7 +50,7 @@ export default function Home() {
       </section>
 
       <section className="container section two-col">
-        <div>
+        <Reveal>
           <span className="eyebrow">• Meus serviços</span>
           <ul className="services">
             {servicos.map((s) => (
@@ -60,19 +60,23 @@ export default function Home() {
           <Link to="/about" className="link">
             Sobre mim →
           </Link>
-        </div>
-        <div>
+        </Reveal>
+        <Reveal delay={150}>
           <span className="eyebrow">• Perguntas frequentes</span>
           <h2>Está pensando em contratar um serviço? Veja como funciona.</h2>
           <Faq />
-        </div>
+        </Reveal>
       </section>
 
       <section className="container section cta">
-        <h2>Tem alguma ideia em mente?</h2>
-        <Link to="/contact" className="btn">
-          Vamos conversar
-        </Link>
+        <Reveal>
+          <h2>
+            Tem alguma <span className="gradient-text">ideia</span> em mente?
+          </h2>
+          <Link to="/contact" className="btn">
+            Vamos conversar
+          </Link>
+        </Reveal>
       </section>
     </>
   );

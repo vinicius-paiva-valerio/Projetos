@@ -88,3 +88,132 @@ h3 { font-size: 1.15rem; margin-top: 0.9rem; }
 .main {
   flex: 1;
 }
+/* ===== Cores de destaque ===== */
+:root {
+  --accent: #7c5cff;
+  --accent-2: #ff5c93;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== Brilho colorido atrás do hero ===== */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 65%);
+  opacity: 0.28;
+  filter: blur(40px);
+  z-index: -1;
+  animation: flutuar 9s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30px, 30px); }
+}
+
+/* ===== Botões e links com vida ===== */
+.btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 92, 255, 0.35);
+}
+
+.nav a.active {
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--accent);
+}
+
+.services li {
+  transition: padding-left 0.25s ease, color 0.25s ease;
+}
+
+.services li:hover {
+  padding-left: 0.8rem;
+  color: var(--accent-2);
+}
+
+.faq-q span {
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+/* ===== Animações de entrada ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.hero > * {
+  opacity: 0;
+  animation: subir 0.8s ease forwards;
+}
+
+.hero > *:nth-child(1) { animation-delay: 0.1s; }
+.hero > *:nth-child(2) { animation-delay: 0.25s; }
+.hero > *:nth-child(3) { animation-delay: 0.4s; }
+.hero > *:nth-child(4) { animation-delay: 0.55s; }
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ===== Cartões e imagens ===== */
+.card { display: block; }
+
+.card-img {
+  overflow: hidden;
+  position: relative;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-img img { transform: scale(1.06); }
+.card:hover .card-img { border-color: var(--accent); }
+.card h3 { transition: color 0.2s ease; }
+.card:hover h3 { color: var(--accent-2); }
+
+.cover { overflow: hidden; }
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Respeita quem desativa animações no celular/computador */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .hero > * { opacity: 1; transform: none; animation: none; transition: none; }
+  .hero::before { animation: none; }
+}
