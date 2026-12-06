@@ -1,9 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 
 export default function Header() {
   const [aberto, setAberto] = useState(false);
   const fechar = () => setAberto(false);
+
+  // Trava a rolagem da página quando o menu está aberto
+  useEffect(() => {
+    document.body.style.overflow = aberto ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [aberto]);
+
+  // Fecha o menu com a tecla Esc
+  useEffect(() => {
+    const aoApertar = (e) => {
+      if (e.key === "Escape") setAberto(false);
+    };
+    window.addEventListener("keydown", aoApertar);
+    return () => window.removeEventListener("keydown", aoApertar);
+  }, []);
 
   return (
     <header className="header">
