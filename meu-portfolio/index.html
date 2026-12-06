@@ -8,6 +8,21 @@
     <meta name="description" content="Portfólio de Vinicius Paiva, UX Designer. Conheça meus projetos e estudos de caso." />
 <meta property="og:title" content="Vinicius Paiva — UX Designer" />
 <meta property="og:description" content="Conheça meus projetos e estudos de caso." />
+<script>
+  (function () {
+    try {
+      var salvo = localStorage.getItem("theme");
+      var tema =
+        salvo ||
+        (window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark");
+      document.documentElement.setAttribute("data-theme", tema);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
   </head>
   <body>
     <div id="root"></div>

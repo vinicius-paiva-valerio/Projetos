@@ -1,5 +1,6 @@
 import Reveal from "../components/Reveal";
 import Skills from "../components/Skills";
+import Hobbies from "../components/Hobbies";
 
 const experiencias = [
   {
@@ -146,6 +147,8 @@ export default function About() {
           </div>
         </Reveal>
       </section>
+
+      <Hobbies />
     </>
   );
 }

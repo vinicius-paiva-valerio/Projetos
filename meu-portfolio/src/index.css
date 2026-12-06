@@ -833,3 +833,259 @@ h3 { font-size: 1.15rem; margin-top: 0.9rem; }
     font-size: 1.05rem;
   }
 }
+/* ===== Tema claro e escuro ===== */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --header-bg: rgba(11, 11, 12, 0.85);
+  --img-bg: linear-gradient(135deg, #1d1d22, #2a2340);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f6f8;
+  --surface: #ffffff;
+  --text: #111114;
+  --muted: #5f5f68;
+  --line: #e1e1e8;
+  --header-bg: rgba(246, 246, 248, 0.85);
+  --img-bg: linear-gradient(135deg, #ececf3, #ddd6ff);
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header {
+  background: var(--header-bg);
+}
+
+.card-img,
+.cover {
+  background: var(--img-bg);
+}
+
+.footer-label {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+:root[data-theme="light"] .badge {
+  color: #16a34a;
+}
+
+:root[data-theme="light"] .hero::before {
+  opacity: 0.16;
+}
+
+:root[data-theme="light"] .photo-dive img {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== Switch de tema ===== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 62px;
+  height: 34px;
+  padding: 0 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle svg {
+  position: relative;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: color 0.25s ease;
+}
+
+.theme-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle[aria-checked="true"] .theme-thumb {
+  transform: translateX(28px);
+}
+
+.theme-toggle[aria-checked="true"] .icon-moon,
+.theme-toggle[aria-checked="false"] .icon-sun {
+  color: var(--bg);
+}
+
+.nav-theme {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .header {
+    background: var(--bg);
+  }
+
+  .header-actions {
+    display: none;
+  }
+
+  .nav-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 0;
+    font-size: 1.1rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+}
+/* ===== Hobbies & Interesses ===== */
+.hobbies-title {
+  margin: 0.5rem 0 1rem;
+}
+
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.interest-tags li {
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  color: var(--accent-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.gallery {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.gallery-track {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  padding: 1.5rem 0;
+  animation: marquee 60s linear infinite;
+}
+
+.gallery:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+.gallery-item {
+  position: relative;
+  flex-shrink: 0;
+  width: 260px;
+  margin-right: 1.25rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--img-bg);
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.gallery-item:nth-child(even) {
+  margin-top: 2.5rem;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  border-color: var(--accent);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 2.5rem 1rem 1rem;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+}
+
+.gallery-caption span {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.gallery-caption strong {
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .gallery-item {
+    width: 200px;
+    margin-right: 1rem;
+  }
+
+  .gallery-item:nth-child(even) {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .gallery-track {
+    animation: none;
+  }
+
+  .gallery-item[aria-hidden="true"] {
+    display: none;
+  }
+}
