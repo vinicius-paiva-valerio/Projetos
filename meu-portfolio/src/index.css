@@ -365,3 +365,155 @@ h3 { font-size: 1.15rem; margin-top: 0.9rem; }
     margin-top: 1.25rem;
   }
 }
+/* ===== Experiência e Formação ===== */
+.resume {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.resume-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 2rem;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--line);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2.25rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 5px);
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--accent);
+}
+
+.timeline-period {
+  display: inline-block;
+  color: var(--accent-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.timeline-item h3 {
+  margin-top: 0.25rem;
+  font-size: 1.2rem;
+}
+
+.timeline-company {
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+
+.timeline-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+  max-width: 520px;
+}
+
+.resume .timeline + .resume-title {
+  margin-top: 3rem;
+}
+
+@media (max-width: 760px) {
+  .resume {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+/* ===== Composição de fotos (Sobre) ===== */
+.about-photos {
+  position: relative;
+  padding: 0 2.5rem 4rem 0;
+}
+
+.photo-main {
+  position: relative;
+}
+
+.photo-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(14px, 14px);
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  opacity: 0.5;
+}
+
+.photo-main img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.photo-dive {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 2;
+  transform: rotate(3deg);
+  transition: transform 0.35s ease;
+}
+
+.photo-dive img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 20px;
+  border: 6px solid var(--bg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+.photo-dive figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(11, 11, 12, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.photo-dive:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+@media (max-width: 760px) {
+  .about-photos {
+    max-width: 380px;
+    margin-inline: auto;
+  }
+}
