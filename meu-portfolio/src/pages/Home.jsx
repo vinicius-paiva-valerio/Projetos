@@ -3,7 +3,6 @@ import { projects } from "../data/projects";
 import Reveal from "../components/Reveal";
 import BentoGrid from "../components/BentoGrid";
 import Companies from "../components/Companies";
-import Skills from "../components/Skills";
 
 export default function Home() {
   return (
@@ -42,7 +41,6 @@ export default function Home() {
       </section>
 
       <Companies />
-      <Skills />
     </>
   );
 }

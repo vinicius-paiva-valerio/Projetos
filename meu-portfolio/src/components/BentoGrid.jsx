@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 function Tile({ project, n }) {
   const numero = String(n).padStart(2, "0");
+  const temCapa = Boolean(project.cover);
 
   const acompanharMouse = (e) => {
     const caixa = e.currentTarget.getBoundingClientRect();
@@ -13,17 +14,26 @@ function Tile({ project, n }) {
   return (
     <Link
       to={`/projects/${project.slug}`}
-      className={`btile i-${n}`}
+      className={`btile i-${n} ${temCapa ? "has-cover" : ""}`}
       style={{ "--d": `${(n - 1) * 120}ms` }}
       onMouseMove={acompanharMouse}
     >
-      {project.cover ? (
-        <img
-          className="btile-media"
-          src={project.cover}
-          alt={project.title}
-          loading="lazy"
-        />
+      {temCapa ? (
+        <>
+          <img
+            className="btile-media"
+            src={project.cover}
+            alt={project.title}
+            loading="lazy"
+          />
+          <img
+            className="btile-full"
+            src={project.cover}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+          />
+        </>
       ) : (
         <div className="btile-placeholder">
           <span>{numero}</span>
